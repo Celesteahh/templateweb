@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Collection | Our Valued Clients</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #0066ff;
+            --neon-purple: #7c3aed;
+            --neon-pink: #ec4899;
+            --light-bg: #f8fafc;
+            --lighter-bg: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-light: rgba(0, 102, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Client Section */
+        .clients-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--lighter-bg) 0%, var(--light-bg) 100%);
+            padding: 100px 0;
+        }
+
+        .clients-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .clients-section h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .clients-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .client-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .client-stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .section-bg-element {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+            opacity: 0.05;
+            top: -300px;
+            right: -200px;
+            z-index: 1;
+        }
+
+        /* Enhanced Circle Animation */
+        .clients-animation {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbital-system {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .central-orb {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            box-shadow: 0 0 40px rgba(0, 102, 255, 0.4);
+            z-index: 3;
+            animation: central-pulse 4s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .central-orb:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 60px rgba(0, 102, 255, 0.6);
+        }
+
+        .orb-content {
+            color: white;
+            z-index: 4;
+        }
+
+        .orb-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+
+        .orb-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .orb-subtitle {
+            font-size: 0.6rem;
+            opacity: 0.9;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Orbit Rings */
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 2px solid;
+            border-color: transparent;
+            animation: orbit-rotate 20s linear infinite;
+            z-index: 1;
+        }
+
+        .ring-1 {
+            width: 200px;
+            height: 200px;
+            border-top-color: var(--neon-blue);
+            border-right-color: var(--neon-purple);
+            animation-duration: 15s;
+        }
+
+        .ring-2 {
+            width: 300px;
+            height: 300px;
+            border-bottom-color: var(--neon-purple);
+            border-left-color: var(--neon-blue);
+            animation-duration: 25s;
+            animation-direction: reverse;
+        }
+
+        .ring-3 {
+            width: 400px;
+            height: 400px;
+            border-top-color: var(--neon-pink);
+            border-right-color: var(--neon-blue);
+            animation-duration: 30s;
+        }
+
+        .orbital-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .dot-1 {
+            background: var(--neon-blue);
+            top: 10%;
+            left: 50%;
+            animation: dot-orbit-1 8s linear infinite;
+        }
+
+        .dot-2 {
+            background: var(--neon-purple);
+            top: 50%;
+            left: 90%;
+            animation: dot-orbit-2 12s linear infinite;
+        }
+
+        .dot-3 {
+            background: var(--neon-pink);
+            top: 90%;
+            left: 50%;
+            animation: dot-orbit-3 10s linear infinite;
+        }
+
+        .data-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-blue);
+            opacity: 0;
+            animation: pulse-expand 3s linear infinite;
+            z-index: 1;
+        }
+
+        .pulse-ring:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .pulse-ring:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        /* Client Logos with Subtle Scatter */
+        .clients-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+        }
+
+        .client-logo {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: float 6s ease-in-out infinite;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .client-logo:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
+            z-index: 10;
+        }
+
+        .logo-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .client-info {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 11;
+        }
+
+        .client-logo:hover .client-info {
+            opacity: 1;
+            bottom: -50px;
+        }
+
+        /* Different shapes for client logos */
+        .logo-square {
+            border-radius: 8px;
+        }
+
+        .logo-rectangle {
+            border-radius: 0;
+        }
+
+        .logo-rounded {
+            border-radius: 12px;
+        }
+
+        .logo-pill {
+            border-radius: 20px;
+        }
+
+        .logo-circle {
+            border-radius: 50%;
+        }
+
+        /* Animations */
+        @keyframes central-pulse {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(0, 102, 255, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(0, 102, 255, 0.6);
+            }
+        }
+
+        @keyframes orbit-rotate {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes dot-orbit-1 {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(100px) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(100px) rotate(-360deg);
+            }
+        }
+
+        @keyframes dot-orbit-2 {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(150px) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(150px) rotate(-360deg);
+            }
+        }
+
+        @keyframes dot-orbit-3 {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(200px) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(200px) rotate(-360deg);
+            }
+        }
+
+        @keyframes pulse-expand {
+            0% {
+                width: 100px;
+                height: 100px;
+                opacity: 0.8;
+            }
+            100% {
+                width: 400px;
+                height: 400px;
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Subtle scatter animation */
+        @keyframes subtle-scatter {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(3px, -2px);
+            }
+            50% {
+                transform: translate(-2px, 3px);
+            }
+            75% {
+                transform: translate(2px, 2px);
+            }
+        }
+
+        .scatter-effect {
+            animation: subtle-scatter 8s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .clients-section h1 {
+                font-size: 2.8rem;
+            }
+            
+            .orbital-system {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .central-orb {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .orb-icon {
+                font-size: 1.5rem;
+            }
+            
+            .orb-title {
+                font-size: 0.7rem;
+            }
+            
+            .orb-subtitle {
+                font-size: 0.5rem;
+            }
+            
+            .ring-1 {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .ring-2 {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .ring-3 {
+                width: 320px;
+                height: 320px;
+            }
+            
+            @keyframes dot-orbit-1 {
+                0% {
+                    transform: translate(-50%, -50%) rotate(0deg) translateX(80px) rotate(0deg);
+                }
+                100% {
+                    transform: translate(-50%, -50%) rotate(360deg) translateX(80px) rotate(-360deg);
+                }
+            }
+            
+            @keyframes dot-orbit-2 {
+                0% {
+                    transform: translate(-50%, -50%) rotate(0deg) translateX(120px) rotate(0deg);
+                }
+                100% {
+                    transform: translate(-50%, -50%) rotate(360deg) translateX(120px) rotate(-360deg);
+                }
+            }
+            
+            @keyframes dot-orbit-3 {
+                0% {
+                    transform: translate(-50%, -50%) rotate(0deg) translateX(160px) rotate(0deg);
+                }
+                100% {
+                    transform: translate(-50%, -50%) rotate(360deg) translateX(160px) rotate(-360deg);
+                }
+            }
+            
+            @keyframes pulse-expand {
+                0% {
+                    width: 80px;
+                    height: 80px;
+                    opacity: 0.8;
+                }
+                100% {
+                    width: 320px;
+                    height: 320px;
+                    opacity: 0;
+                }
+            }
+        }
+
+        @media (max-width: 768px) {
+            .clients-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .clients-section p {
+                font-size: 1.1rem;
+            }
+            
+            .clients-animation {
+                height: 400px;
+            }
+            
+            .orbital-system {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .client-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Clients Section -->
+    <section class="clients-section" id="clients">
+        <div class="section-bg-element"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-2">
+                    <div class="clients-content">
+                        <h1>Our Valued Clients</h1>
+                        <p>We're proud to partner with industry leaders and innovative businesses. Our client relationships are built on trust, results, and mutual success.</p>
+                        
+                        <div class="client-stats">
+                            <div class="client-stat">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="client-stat">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-label">Retention Rate</div>
+                            </div>
+                            <div class="client-stat">
+                                <div class="stat-number">15+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <!-- Enhanced Circle Animation with Subtle Scatter -->
+                    <div class="clients-animation">
+                        <div class="orbital-system" id="orbital-system">
+                            <!-- Central Orb with Content -->
+                            <div class="central-orb">
+                                <div class="orb-content">
+                                    <div class="orb-icon">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                    <div class="orb-title">TRUSTED</div>
+                                    <div class="orb-subtitle">Partnerships</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Client Logos Container -->
+                            <div class="clients-container" id="clients-container">
+                                <!-- Client logos will be dynamically positioned here -->
+                            </div>
+                            
+                            <!-- Pulse Rings -->
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring"></div>
+                            
+                            <!-- Orbit Rings -->
+                            <div class="orbit-ring ring-1"></div>
+                            <div class="orbit-ring ring-2"></div>
+                            <div class="orbit-ring ring-3"></div>
+                            
+                            <!-- Orbital Dots -->
+                            <div class="orbital-dot dot-1"></div>
+                            <div class="orbital-dot dot-2"></div>
+                            <div class="orbital-dot dot-3"></div>
+                            
+                            <!-- Random Data Points -->
+                            <div class="data-point" style="top: 20%; left: 30%;"></div>
+                            <div class="data-point" style="top: 70%; left: 20%;"></div>
+                            <div class="data-point" style="top: 40%; left: 80%;"></div>
+                            <div class="data-point" style="top: 85%; left: 70%;"></div>
+                            <div class="data-point" style="top: 25%; left: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Client data with your actual client logos
+        const clients = [
+            {
+                name: "Asialink Finance",
+                image: "Titan Website PIcture/client picture/ASIALINK FINANCE.png",
+                shape: "logo-square",
+                width: 80,
+                height: 60
+            },
+            {
+                name: "Asialink Ltd.",
+                image: "Titan Website PIcture/client picture/ASIALINK.png",
+                shape: "logo-rounded",
+                width: 70,
+                height: 70
+            },
+            {
+                name: "Cepat Kredit",
+                image: "Titan Website PIcture/client picture/CEPATKREDIT.png",
+                shape: "logo-rectangle",
+                width: 90,
+                height: 50
+            },
+            {
+                name: "Cycle Financing",
+                image: "Titan Website PIcture/client picture/CYCLE FINANCING.png",
+                shape: "logo-circle",
+                width: 65,
+                height: 65
+            },
+            {
+                name: "Forbes Lending",
+                image: "Titan Website PIcture/client picture/FORBES LENDING.jpg",
+                shape: "logo-pill",
+                width: 75,
+                height: 45
+            },
+            {
+                name: "Global Dominion",
+                image: "Titan Website PIcture/client picture/GLOBAL DOMINION.png",
+                shape: "logo-square",
+                width: 80,
+                height: 60
+            },
+            {
+                name: "Global Finance",
+                image: "Titan Website PIcture/client picture/GLOBAL FINANCE.jpg",
+                shape: "logo-rounded",
+                width: 70,
+                height: 70
+            },
+            {
+                name: "Global",
+                image: "Titan Website PIcture/client picture/GLOBAL.jpg",
+                shape: "logo-circle",
+                width: 65,
+                height: 65
+            },
+            {
+                name: "South Asialink",
+                image: "Titan Website PIcture/client picture/SOUTH ASIALINK.jpg",
+                shape: "logo-rectangle",
+                width: 85,
+                height: 45
+            },
+            {
+                name: "Wisefund",
+                image: "Titan Website PIcture/client picture/WISEFUND.jpg",
+                shape: "logo-pill",
+                width: 75,
+                height: 45
+            }
+        ];
+
+        // Predefined positions that avoid orbit rings but have subtle variation
+        const scatterPositions = [
+            { top: '15%', left: '15%' },   // Top-left corner
+            { top: '15%', left: '35%' },   // Top-left middle
+            { top: '15%', left: '65%' },   // Top-right middle
+            { top: '15%', left: '85%' },   // Top-right corner
+            { top: '35%', left: '10%' },   // Middle-left
+            { top: '35%', left: '90%' },   // Middle-right
+            { top: '65%', left: '10%' },   // Bottom-left middle
+            { top: '65%', left: '90%' },   // Bottom-right middle
+            { top: '85%', left: '15%' },   // Bottom-left corner
+            { top: '85%', left: '85%' }    // Bottom-right corner
+        ];
+
+        // Add interactive elements to the orbital system
+        document.addEventListener('DOMContentLoaded', function() {
+            const clientsContainer = document.getElementById('clients-container');
+            const centralOrb = document.querySelector('.central-orb');
+
+            // Create and position client logos with subtle scatter
+            clients.forEach((client, index) => {
+                const position = scatterPositions[index];
+                const clientLogo = document.createElement('div');
+                clientLogo.className = `client-logo ${client.shape} scatter-effect`;
+                clientLogo.style.width = `${client.width}px`;
+                clientLogo.style.height = `${client.height}px`;
+                clientLogo.style.top = position.top;
+                clientLogo.style.left = position.left;
+                clientLogo.style.animationDelay = `${index * 0.5}s`;
+                
+                // Add random rotation for more natural scatter
+                const randomRotate = Math.random() * 10 - 5; // -5 to 5 degrees
+                clientLogo.style.transform = `rotate(${randomRotate}deg)`;
+                
+                clientLogo.innerHTML = `
+                    <img src="${client.image}" alt="${client.name}" class="logo-image">
+                    <div class="client-info">${client.name}</div>
+                `;
+                
+                clientsContainer.appendChild(clientLogo);
+            });
+            
+            // Make central orb interactive
+            centralOrb.addEventListener('mouseenter', function() {
+                this.style.animation = 'central-pulse 0.8s ease-in-out infinite';
+            });
+            
+            centralOrb.addEventListener('mouseleave', function() {
+                this.style.animation = 'central-pulse 4s ease-in-out infinite';
+            });
+            
+            // Add click effect to central orb
+            centralOrb.addEventListener('click', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 150);
+            });
+            
+            // Create additional floating elements on mouse move
+            document.addEventListener('mousemove', function(e) {
+                if (Math.random() > 0.98) { // Only create occasionally
+                    createFloatingElement(e.clientX, e.clientY);
+                }
+            });
+            
+            function createFloatingElement(x, y) {
+                const element = document.createElement('div');
+                element.classList.add('data-point');
+                element.style.position = 'fixed';
+                element.style.left = x + 'px';
+                element.style.top = y + 'px';
+                element.style.background = Math.random() > 0.5 ? 'var(--neon-blue)' : 'var(--neon-purple)';
+                element.style.animation = `float-away ${2 + Math.random() * 3}s forwards`;
+                
+                document.body.appendChild(element);
+                
+                // Remove element after animation
+                setTimeout(() => {
+                    if (element.parentNode) {
+                        element.parentNode.removeChild(element);
+                    }
+                }, 5000);
+            }
+            
+            // Add CSS for floating animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float-away {
+                    0% {
+                        transform: translate(0, 0) scale(1);
+                        opacity: 0.8;
+                    }
+                    100% {
+                        transform: translate(${Math.random() > 0.5 ? '-' : ''}${50 + Math.random() * 100}px, -100px) scale(0);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
